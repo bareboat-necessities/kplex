@@ -60,32 +60,30 @@ in this README file for how to create a confiuration file.  A quick start
 example which bridges between a tcp server and a 38400 baud serial-to-usb
 connection is commented out in this example file.
 
-Using GitHub Release APT packages (build.yml)
----------------------------------------------
-The GitHub Actions workflow at `.github/workflows/build.yml` builds Debian
-packages for amd64 and arm64 on every tag matching `v*`, then publishes a flat
-APT repository (`Packages`, `Packages.gz`, `Release`) to the GitHub release tag
-`apt`.
+Debian packages from GitHub Releases
+------------------------------------
+Starting with v1.4.1.6, stable releases include packages for Debian Bookworm
+and Trixie on amd64, arm64 and armhf. Download the `kplex` package for your
+suite and the architecture returned by `dpkg --print-architecture` from
+https://github.com/bareboat-necessities/kplex/releases.
 
-To install from that repository on Debian/Ubuntu, add a source list entry
-pointing at the release assets for the `apt` tag:
+Check `debian-packages.json` for the exact filenames. The Debian version
+includes `+deb12u1` for Bookworm or `+deb13u1` for Trixie, followed by the
+source commit's UTC minute in `+YYYYMMDDHHmm` format. Verify the download
+against `SHA256SUMS` and install it using its actual filename:
 
-    sudo tee /etc/apt/sources.list.d/kplex-github-release.list >/dev/null <<'EOF'
-    deb [trusted=yes] https://github.com/stripydog/kplex/releases/download/apt ./
-    EOF
+    sha256sum --check --ignore-missing SHA256SUMS
+    sudo apt install ./kplex_VERSION_ARCH.deb
 
-Then update package indexes and install:
+Each suite has a matching `kplex-src` package for all architectures. It
+installs the Debian source description and archive in `/usr/src/kplex/`.
+Use `dpkg-source -x /usr/src/kplex/kplex_VERSION.dsc` to unpack them.
 
-    sudo apt-get update
-    sudo apt-get install kplex
-
-Notes:
-* This is a flat repository, so the distribution/component is `./`.
-* The repository is currently unsigned, so `[trusted=yes]` is required unless
-  you mirror and sign it yourself.
-* If apt does not refresh immediately due to caching, run:
-
-      sudo apt-get update -o Acquire::https::No-Cache=true
+Older release archives retain their original package filenames and flat APT
+indexes. Those unsigned indexes use `./` as the distribution/component and
+require the archive owners' trust configuration. The historical rolling
+`apt` URL in older documentation belongs to the original stripydog project.
+Use this fork's versioned release assets for the builds described above.
 
 Invocation:
 -----------
