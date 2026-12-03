@@ -1,3 +1,11 @@
+kplex (1.4.1.6) unstable; urgency=medium
+
+  * Build and smoke-test packages for Debian Bookworm and Trixie.
+  * Include the source commit's UTC minute in each package version.
+  * Publish installable Debian source files alongside the runtime package.
+
+ -- Bareboat Necessities <bareboat-necessities@users.noreply.github.com>  Thu, 03 Dec 2026 15:00:00 +0000
+
 kplex (1.4.1.3) stable; urgency=medium
 
   * Debian
